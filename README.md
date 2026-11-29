@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌙 Mini Marketplace — Frontend
 
-## Getting Started
+Frontend del **Mini Marketplace** desarrollado con **Next.js (App Router), TypeScript y Tailwind CSS**. Consume la API del [backend-marketplace](https://github.com/saraisoto-crypto/backend-marketplace) e incluye login, registro, rutas protegidas por rol y filtro por categorías.
 
-First, run the development server:
+> Laboratorio GLAB-S15 — Desarrollo de Aplicaciones Web Avanzado (Tecsup)
+
+## ✨ Características
+
+- 🎨 Diseño editorial nocturno con glassmorphism y acentos lima/coral
+- 🔐 Inicio de sesión y registro con JWT guardado en cookies
+- 🛡️ Middleware de rutas según el rol del usuario
+- 🏷️ Filtro de productos por categorías
+- 🖼️ Productos con imagen, categoría y precio en soles
+- 🧑‍💼 Panel de administración con CRUD completo y estadísticas
+- 📱 Diseño responsive
+
+## 🚀 Tecnologías
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- js-cookie y sonner (notificaciones)
+- Despliegue en Vercel
+
+## 🛡️ Matriz de acceso
+
+| Rol        | Páginas                                   |
+|------------|-------------------------------------------|
+| Sin sesión | `/login`, `/register`                     |
+| CUSTOMER   | `/`, `/products/[id]`                     |
+| ADMIN      | `/`, `/products/[id]`, `/admin`           |
+
+Un CUSTOMER que intenta entrar a `/admin` es redirigido a `/`.
+
+## 📁 Estructura
+
+```
+app/
+├── login/              # Inicio de sesión
+├── register/           # Registro
+├── products/[id]/      # Detalle de producto
+├── admin/              # Panel de administración (ADMIN)
+├── layout.tsx
+└── page.tsx            # Catálogo con filtro por categorías
+components/             # Navbar, Footer y componentes de UI
+lib/auth.ts             # Helpers de sesión y authFetch
+types/product.ts        # Tipos: Product, Category, User, ApiResponse
+```
+
+## ⚙️ Instalación
+
+```bash
+git clone https://github.com/saraisoto-crypto/frontend-marketplace.git
+cd frontend-marketplace
+npm install
+```
+
+Crea un archivo `.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+```
+
+Ejecuta:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000). El backend debe estar corriendo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔑 Usuarios de prueba
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Rol      | Email                    | Contraseña  |
+|----------|--------------------------|-------------|
+| ADMIN    | admin@marketplace.com    | Admin123!   |
+| CUSTOMER | cliente@marketplace.com  | Cliente123! |
 
-## Learn More
+## 🌐 Despliegue
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Base de datos:** Railway (MySQL)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+En Vercel se configura la variable:
+```env
+NEXT_PUBLIC_API_URL=https://tu-backend.onrender.com/api
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👩‍💻 Autora
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Sarai Soto López** — Tecsup, Diseño y Desarrollo de Software
